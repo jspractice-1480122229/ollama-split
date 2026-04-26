@@ -1,0 +1,35 @@
+# /etc/systemd/system/ollama-cpu.service
+# Ollama CPU-only instance — runs on port 11435, no GPU access
+# Install via: sudo install.sh
+# Part of: ollama-split — https://github.com/jspractice-1480122229/ollama-split
+
+[Unit]
+Description=Ollama CPU-only Instance (port 11435)
+Documentation=https://ollama.com/
+After=network-online.target
+
+[Service]
+Type=exec
+# Run as ollama system user (created by official Ollama installer)
+User=ollama
+Group=ollama
+
+# CPU-only: explicitly disable GPU access
+Environment=OLLAMA_HOST=127.0.0.1:11435
+Environment=OLLAMA_HOME=/var/lib/ollama
+Environment=OLLAMA_MODELS=/var/lib/ollama/models-cpu
+Environment=CUDA_VISIBLE_DEVICES=""
+Environment=OLLAMA_KEEP_ALIVE=10m
+
+ExecStart=/usr/local/bin/ollama serve
+
+# Restart policy
+Restart=always
+RestartSec=3
+
+# Allow large model files
+LimitNOFILE=65536
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=default.target

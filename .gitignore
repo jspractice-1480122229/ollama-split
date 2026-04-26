@@ -1,0 +1,23 @@
+# Python virtualenvs
+venv
+.venv
+.env
+
+# macOS
+.DS_Store
+
+# systemd backups created by install scripts
+*.bak
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Editor artifacts
+.vscode/
+.idea/
+*~
+*.swp

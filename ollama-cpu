@@ -1,0 +1,6 @@
+#!/usr/bin/env fish
+# Ollama CPU Instance Wrapper
+# Usage: ollama-cpu <command> [args...]
+
+set -x OLLAMA_HOST http://127.0.0.1:11435
+sudo -u ollama -E ollama $argv
