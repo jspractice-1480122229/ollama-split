@@ -264,13 +264,13 @@ def verify_split():
     time.sleep(2)
 
     try:
-        gpu_response = requests.get("http://127.0.0.1:11434/api/tags", timeout=5)
+        gpu_response = requests.get("http://127.0.0.1:11436/api/tags", timeout=5)
         cpu_response = requests.get("http://127.0.0.1:11435/api/tags", timeout=5)
 
         gpu_models = [m['name'] for m in gpu_response.json()['models']]
         cpu_models = [m['name'] for m in cpu_response.json()['models']]
 
-        print(f"\nGPU models (port 11434): {len(gpu_models)}")
+        print(f"\nGPU models (port 11436): {len(gpu_models)}")
         for model in sorted(gpu_models):
             print(f"  • {model}")
 

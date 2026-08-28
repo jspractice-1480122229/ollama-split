@@ -19,9 +19,12 @@ Environment=OLLAMA_HOST=127.0.0.1:11435
 Environment=OLLAMA_HOME=/var/lib/ollama
 Environment=OLLAMA_MODELS=/var/lib/ollama/models-cpu
 Environment=CUDA_VISIBLE_DEVICES=""
-Environment=OLLAMA_KEEP_ALIVE=10m
+Environment=OLLAMA_KEEP_ALIVE=30m
+# Cap concurrent loaded models — this instance serves several 18-24GB models;
+# "auto" could try to hold two at once and exhaust system RAM.
+Environment=OLLAMA_MAX_LOADED_MODELS=2
 
-ExecStart=/usr/local/bin/ollama serve
+ExecStart=/usr/bin/ollama serve
 
 # Restart policy
 Restart=always

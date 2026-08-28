@@ -97,6 +97,15 @@ echo "[Service]" > $GPU_OVERRIDE
 echo "Environment=OLLAMA_KEEP_ALIVE=5m" >> $GPU_OVERRIDE
 echo "Environment=OLLAMA_HOME=/var/lib/ollama" >> $GPU_OVERRIDE
 echo "Environment=OLLAMA_MODELS=/var/lib/ollama/models-gpu" >> $GPU_OVERRIDE
+# Default Ollama port (11434) is reserved on this host for a podman RAG
+# container that hardcodes it — the GPU instance runs on 11436 instead.
+echo "Environment=OLLAMA_HOST=0.0.0.0:11436" >> $GPU_OVERRIDE
+# Flash attention + quantized KV cache: GPU models here run tight against
+# VRAM (5-6GB models on a 5.6GiB card) — this buys headroom before falling
+# back to CPU silently.
+echo "Environment=OLLAMA_FLASH_ATTENTION=true" >> $GPU_OVERRIDE
+echo "Environment=OLLAMA_KV_CACHE_TYPE=q8_0" >> $GPU_OVERRIDE
+echo "Environment=OLLAMA_GPU_OVERHEAD=268435456" >> $GPU_OVERRIDE
 
 chmod 644 $GPU_OVERRIDE
 ok "GPU service override written to $GPU_OVERRIDE"

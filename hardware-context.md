@@ -23,14 +23,14 @@ For Ollama this means:
 - The **iGPU** is busy with display compositing and is not a practical inference target.
 - The **CPU (i7-10875H) + 64 GB RAM** handles larger models comfortably via CPU-only inference — slower, but no VRAM ceiling.
 
-This hardware reality is the direct motivation for running **two separate Ollama instances**: one GPU-accelerated instance (port `11434`) for models ≤ ~5 GB, and one CPU-only instance (port `11435`) for larger models that would blow the VRAM budget.
+This hardware reality is the direct motivation for running **two separate Ollama instances**: one GPU-accelerated instance (port `11436` — moved off the `11434` default, which is reserved on this host for a podman RAG container) for models ≤ ~5 GB, and one CPU-only instance (port `11435`) for larger models that would blow the VRAM budget.
 
 ### Model size guidelines for this rig
 
 | Model size | Target instance | Notes |
 |---|---|---|
-| ≤ 5 GB | GPU (`11434`) | Fits in VRAM with headroom |
-| 5–6 GB | GPU (`11434`) | Tight — monitor with `nvidia-smi` |
+| ≤ 5 GB | GPU (`11436`) | Fits in VRAM with headroom |
+| 5–6 GB | GPU (`11436`) | Tight — monitor with `nvidia-smi` |
 | > 6 GB | CPU (`11435`) | VRAM limit exceeded; CPU inference required |
 
 > Models are classified and routed at setup time via `ollama-split`. See that project for details.

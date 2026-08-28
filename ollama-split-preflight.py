@@ -22,7 +22,7 @@ OLLAMA_BASE   = Path("/var/lib/ollama")
 OLD_MODELS    = OLLAMA_BASE / ".ollama" / "models"
 GPU_MODELS    = OLLAMA_BASE / "models-gpu"
 CPU_MODELS    = OLLAMA_BASE / "models-cpu"
-GPU_PORT      = 11434
+GPU_PORT      = 11436  # moved off the 11434 default — reserved for a podman RAG container
 CPU_PORT      = 11435
 
 REQUIRED_BINS = ["ollama", "curl", "systemctl", "nvidia-smi"]

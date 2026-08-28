@@ -14,8 +14,10 @@ On Optimus-based laptops, the discrete GPU (dGPU) is available for compute but h
 
 | Instance | Port | Models | Notes |
 |---|---|---|---|
-| GPU (primary) | `11434` | ≤ ~5 GB | dGPU-accelerated inference |
+| GPU (primary) | `11436`\* | ≤ ~5 GB | dGPU-accelerated inference |
 | CPU (secondary) | `11435` | > 6 GB | System RAM, no VRAM limit |
+
+\* Ollama's default port is `11434`. This deployment moves the GPU instance to `11436` because `11434` is reserved for a podman-based RAG container on this host that hardcodes it. If you don't have that conflict, `11434` works fine — just update `install.sh`/`install.fish`'s `OLLAMA_HOST` line and the port constants in the preflight/verify/migration scripts.
 
 Models are assigned at setup time. The blob store is shared via hardlinks — no disk duplication.
 
@@ -148,7 +150,7 @@ ollama-cpu run qwen3-coder:30b     # run on CPU
 For scripts and tools that respect `OLLAMA_HOST`:
 
 ```bash
-OLLAMA_HOST=http://127.0.0.1:11434 your-tool   # GPU
+OLLAMA_HOST=http://127.0.0.1:11436 your-tool   # GPU
 OLLAMA_HOST=http://127.0.0.1:11435 your-tool   # CPU
 ```
 
@@ -158,8 +160,8 @@ OLLAMA_HOST=http://127.0.0.1:11435 your-tool   # CPU
 
 | Model size | Assign to | Notes |
 |---|---|---|
-| ≤ 5 GB | GPU (`11434`) | Fits with VRAM headroom |
-| 5–6 GB | GPU (`11434`) | Tight — monitor with `nvidia-smi` |
+| ≤ 5 GB | GPU (`11436`) | Fits with VRAM headroom |
+| 5–6 GB | GPU (`11436`) | Tight — monitor with `nvidia-smi` |
 | > 6 GB | CPU (`11435`) | Exceeds VRAM; CPU inference required |
 
 Check a model's size before assigning:

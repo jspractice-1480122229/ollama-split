@@ -11,13 +11,13 @@ echo ""
 
 # Check services
 echo "Service Status:"
-systemctl is-active ollama.service; and echo -e "  GPU (11434): $GREEN""ACTIVE""$NC" or echo -e "  GPU (11434): $RED""INACTIVE""$NC"
+systemctl is-active ollama.service; and echo -e "  GPU (11436): $GREEN""ACTIVE""$NC" or echo -e "  GPU (11436): $RED""INACTIVE""$NC"
 systemctl is-active ollama-cpu.service; and echo -e "  CPU (11435): $GREEN""ACTIVE""$NC" or echo -e "  CPU (11435): $RED""INACTIVE""$NC"
 echo ""
 
 # Check model counts
 echo "Model Counts:"
-set -l gpu_count (curl -s http://127.0.0.1:11434/api/tags | grep -o '"name"' | wc -l)
+set -l gpu_count (curl -s http://127.0.0.1:11436/api/tags | grep -o '"name"' | wc -l)
 set -l cpu_count (curl -s http://127.0.0.1:11435/api/tags | grep -o '"name"' | wc -l)
 echo "  GPU instance: $gpu_count models"
 echo "  CPU instance: $cpu_count models"
@@ -34,8 +34,8 @@ echo "  Shared blobs: $blob_size"
 echo ""
 
 # Check GPU models
-echo -e "$YELLOW""GPU Models (port 11434):""$NC"
-curl -s http://127.0.0.1:11434/api/tags | grep -o '"name":"[^"]*"' | cut -d'"' -f4 | while read model
+echo -e "$YELLOW""GPU Models (port 11436):""$NC"
+curl -s http://127.0.0.1:11436/api/tags | grep -o '"name":"[^"]*"' | cut -d'"' -f4 | while read model
     echo "  • $model"
 end
 echo ""

@@ -9,7 +9,7 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m'
 
-GPU_PORT=11434
+GPU_PORT=11436  # moved off the 11434 default — reserved for a podman RAG container
 CPU_PORT=11435
 
 echo -e "${YELLOW}=== Ollama Split Verification ===${NC}"
